@@ -1,0 +1,18 @@
+[Unit]
+Description=Czechia Hotels Flask Application
+After=network.target postgresql.service
+
+[Service]
+User=otichy
+Group=otichy
+WorkingDirectory=/home/otichy/czechia-hotels
+EnvironmentFile=/home/otichy/czechia-hotels/.env
+Environment="LANG=en_GB.UTF-8"
+Environment="LC_ALL=en_GB.UTF-8"
+Environment="PYTHONIOENCODING=utf-8"
+ExecStart=/home/otichy/.local/bin/poetry run gunicorn --workers 3 --bind 127.0.0.1:8080 --chdir /home/otichy/czechia-hotels/src/czechia_hotels app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
